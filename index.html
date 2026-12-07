@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SKILLBRIDGE – Học đúng kỹ năng, Kết nối tương lai | Excel thực hành UFM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f9fc;
+      --surface: #ffffff;
+      --surface-soft: #eef4fa;
+      --ink: #0f2537;
+      --muted: #52677a;
+      --primary: #0b6bcb;
+      --primary-dark: #084e96;
+      --primary-light: #e6f2fe;
+      --accent: #108a65;
+      --accent-light: #e6f6f0;
+      --warning: #b45309;
+      --warning-light: #fef3c7;
+      --border: #dce6f0;
+      --shadow-sm: 0 4px 14px rgba(15, 37, 55, 0.05);
+      --shadow-md: 0 12px 30px rgba(15, 37, 55, 0.08);
+      --radius: 16px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1160px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1rem;
+      box-shadow: 0 6px 16px rgba(11, 107, 203, 0.25);
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.01em;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.92rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(11, 107, 203, 0.22);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-accent:hover {
+      filter: brightness(0.95);
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.85rem;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 44px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 600;
+      font-size: 0.82rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 3.8vw, 2.95rem);
+      line-height: 1.18;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 span {
+      color: var(--primary);
+    }
+
+    .slogan {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .hero p.lead {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 24px;
+      max-width: 580px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .hero-perks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .hero-perks span::before {
+      content: "✓ ";
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Preview Card */
+    .preview-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .preview-top {
+      background: #0f2537;
+      color: #fff;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.84rem;
+    }
+
+    .dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .dots i {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .dots i:nth-child(1) { background: #ef4444; }
+    .dots i:nth-child(2) { background: #f59e0b; }
+    .dots i:nth-child(3) { background: #22c55e; }
+
+    .excel-mock {
+      padding: 18px;
+    }
+
+    .formula-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+      margin-bottom: 14px;
+      overflow-x: auto;
+    }
+
+    .fx-tag {
+      background: var(--accent-light);
+      color: var(--accent);
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+
+    .mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      margin-bottom: 14px;
+    }
+
+    .mini-table th,
+    .mini-table td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+    }
+
+    .mini-table th {
+      background: #f0f6fc;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .mini-table tr.highlight td {
+      background: #eefaf4;
+      font-weight: 600;
+    }
+
+    .session-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Stats strip */
+    .stats {
+      padding: 16px 0 44px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-num {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+
+    .stat-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 4px;
+    }
+
+    .stat-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    section.block {
+      padding: 52px 0;
+    }
+
+    .section-head {
+      max-width: 680px;
+      margin-bottom: 28px;
+    }
+
+    .section-kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.5rem, 2.6vw, 2.05rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    /* Why / Comparison */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Courses */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .filter-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .course-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .course-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .pill {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-light);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .price-tag {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--primary-dark);
+      white-space: nowrap;
+    }
+
+    .course-card h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .course-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .topic-list {
+      list-style: none;
+      font-size: 0.85rem;
+      color: var(--ink);
+      display: grid;
+      gap: 5px;
+    }
+
+    .topic-list li::before {
+      content: "• ";
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .course-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: grid;
+      place-items: center;
+      margin-bottom: 12px;
+    }
+
+    /* Registration / Interactive MVP */
+    .reg-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .tab-switch {
+      display: inline-flex;
+      background: var(--surface-soft);
+      padding: 5px;
+      border-radius: 12px;
+      margin-bottom: 22px;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      padding: 9px 16px;
+      border-radius: 9px;
+      border: none;
+      background: transparent;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 2px 8px rgba(15, 37, 55, 0.08);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--ink);
+      background: #fff;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(11, 107, 203, 0.12);
+    }
+
+    .confirm-box {
+      margin-top: 20px;
+      padding: 18px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-light);
+      border: 1px solid #a7e3ce;
+      color: #0b4f3a;
+      display: none;
+    }
+
+    .confirm-box.show {
+      display: block;
+    }
+
+    .confirm-box h4 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .confirm-box ul {
+      margin: 8px 0 0 18px;
+      font-size: 0.88rem;
+    }
+
+    /* FAQ */
+    .faq-list {
+      display: grid;
+      gap: 12px;
+      max-width: 820px;
+    }
+
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px 20px;
+    }
+
+    summary {
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    details p {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 48px;
+      background: #0f2537;
+      color: #cbd5e1;
+      padding: 36px 0;
+      font-size: 0.88rem;
+    }
+
+    .footer-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-brand {
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    @media (max-width: 900px) {
+      nav { display: none; }
+      .hero-grid,
+      .stats-grid,
+      .grid-3,
+      .courses-grid,
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a href="#" class="brand">
+        <span class="brand-logo">SB</span>
+        <span>
+          SKILLBRIDGE
+          <span class="brand-sub">Thực hành Excel ngang hàng • UFM</span>
+        </span>
+      </a>
+      <nav>
+        <a href="#loi-ich">Lý do chọn</a>
+        <a href="#chuyen-de">Chuyên đề MVP</a>
+        <a href="#mentor">Kiểm chứng Mentor</a>
+        <a href="#dang-ky">Đăng ký</a>
+        <a href="#faq">Hỏi đáp</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="#dang-ky" class="btn btn-outline btn-sm" onclick="switchTab('mentor')">Trở thành Mentor</a>
+        <a href="#dang-ky" class="btn btn-primary btn-sm" onclick="switchTab('learner')">Đặt lịch học</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge">MVP Giai đoạn đầu • Dành cho sinh viên UFM</div>
+          <h1>Luyện <span>Excel thực hành</span> cùng Mentor sinh viên trong 60 phút</h1>
+          <div class="slogan">Học đúng kỹ năng – Kết nối tương lai</div>
+          <p class="lead">
+            Nền tảng kết nối học tập ngang hàng giúp sinh viên UFM làm chủ hàm thông dụng, xử lý dữ liệu và lập báo cáo qua các buổi học trực tuyến ngắn gọn, thực hành trực tiếp và sửa lỗi ngay khi làm bài.
+          </p>
+          <div class="hero-cta">
+            <a href="#dang-ky" class="btn btn-primary" onclick="switchTab('learner')">Đăng ký buổi học 49.000đ</a>
+            <a href="#chuyen-de" class="btn btn-outline">Xem 4 chuyên đề MVP</a>
+          </div>
+          <div class="hero-perks">
+            <span>Trực tuyến qua Google Meet</span>
+            <span>Thời lượng chuẩn 60 phút/buổi</span>
+            <span>Mentor được kiểm chứng kỹ năng</span>
+          </div>
+        </div>
+
+        <div class="preview-card">
+          <div class="preview-top">
+            <div class="dots"><i></i><i></i><i></i></div>
+            <span>Phiên thực hành mẫu • Báo cáo doanh thu &amp; học phần</span>
+            <span>60 phút</span>
+          </div>
+          <div class="excel-mock">
+            <div class="formula-bar">
+              <span class="fx-tag">fx</span>
+              <span>=XLOOKUP(B3, Bang_ChuyenDe[Ma], Bang_ChuyenDe[HocPhi], "Kiem tra")</span>
+            </div>
+            <table class="mini-table">
+              <thead>
+                <tr>
+                  <th>Mã chuyên đề</th>
+                  <th>Chuyên đề trọng tâm</th>
+                  <th>Học phí/buổi</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>EX-01</td>
+                  <td>Hàm SUM, IF, COUNTIF, SUMIF, XLOOKUP</td>
+                  <td>49.000đ</td>
+                </tr>
+                <tr class="highlight">
+                  <td>EX-02</td>
+                  <td>Sắp xếp, lọc, làm sạch &amp; xử lý dữ liệu</td>
+                  <td>49.000đ</td>
+                </tr>
+                <tr>
+                  <td>EX-03</td>
+                  <td>Bảng thống kê, báo cáo &amp; PivotTable</td>
+                  <td>49.000đ</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="session-meta">
+              <span>Nhóm nhỏ trực tuyến • Có file bài tập thực hành</span>
+              <strong style="color: var(--accent);">Sẵn sàng mở lớp</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Evidence Stats (N = 101 UFM) -->
+    <section class="stats">
+      <div class="container stats-grid">
+        <div class="stat-card">
+          <div class="stat-num">94,1%</div>
+          <div class="stat-title">Thấy Excel cần thiết</div>
+          <div class="stat-desc">95/101 sinh viên UFM đánh giá cần thiết hoặc rất cần thiết cho học tập &amp; thực tập.</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">79,2%</div>
+          <div class="stat-title">Ưu tiên học trực tuyến</div>
+          <div class="stat-desc">80/101 sinh viên chọn học qua Google Meet hoặc nền tảng tương tự.</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">71,3%</div>
+          <div class="stat-title">Chọn buổi học 60 phút</div>
+          <div class="stat-desc">72/101 sinh viên mong muốn mỗi buổi thực hành ngắn gọn khoảng 60 phút.</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">84,2%</div>
+          <div class="stat-title">Sẵn sàng tham gia</div>
+          <div class="stat-desc">85/101 sinh viên UFM cho biết có khả năng cao hoặc chắc chắn tham gia.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why SkillBridge -->
+    <section id="loi-ich" class="block">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Giải quyết khoảng trống thực hành</div>
+          <h2>Vì sao tự học một mình dễ "biết lý thuyết nhưng kẹt khi làm bài"?</h2>
+          <p>
+            Khảo sát 101 sinh viên UFM cho thấy 63,4% gặp khó khăn khi áp dụng lý thuyết vào thực tế và 41,6% thiếu người hỗ trợ khi gặp lỗi. SKILLBRIDGE thu hẹp khoảng cách này bằng lớp thực hành ngắn có người kèm.
+          </p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-icon">01</div>
+            <h3>Thực hành trên tình huống thật</h3>
+            <p>
+              Tập trung thao tác trực tiếp trên bảng số liệu học tập, bài tập môn học và báo cáo thay vì nghe giảng lý thuyết dài dòng.
+            </p>
+          </div>
+          <div class="card">
+            <div class="card-icon">02</div>
+            <h3>Hỏi và sửa lỗi công thức ngay</h3>
+            <p>
+              Mentor giải thích cách chọn/lồng hàm, xử lý lỗi công thức và hướng dẫn từng bước để bạn tự làm được sau buổi học.
+            </p>
+          </div>
+          <div class="card">
+            <div class="card-icon">03</div>
+            <h3>Chi phí vừa túi tiền sinh viên</h3>
+            <p>
+              Học theo từng chuyên đề ngắn 60 phút với mức học phí đồng nhất 49.000đ/buổi, linh hoạt theo lịch học tại UFM.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MVP Courses -->
+    <section id="chuyen-de" class="block">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Danh mục chuyên đề giai đoạn đầu</div>
+          <h2>Các buổi học Excel thực hành 60 phút</h2>
+          <p>
+            Chọn chuyên đề phù hợp với môn học hoặc mục tiêu kỹ năng hiện tại của bạn. Nhấn "Đặt lịch học ngay" để điền sẵn vào biểu mẫu.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Lọc chuyên đề">
+          <button class="filter-btn active" data-filter="all">Tất cả (4)</button>
+          <button class="filter-btn" data-filter="ham">Hàm thông dụng</button>
+          <button class="filter-btn" data-filter="dulieu">Xử lý &amp; Lọc dữ liệu</button>
+          <button class="filter-btn" data-filter="baocao">Báo cáo &amp; PivotTable</button>
+          <button class="filter-btn" data-filter="chuyennganh">Cơ bản &amp; Chuyên ngành</button>
+        </div>
+
+        <div class="courses-grid" id="coursesGrid">
+          <article class="course-card" data-cat="ham">
+            <div>
+              <div class="course-top">
+                <span class="pill">60 phút • Trực tuyến</span>
+                <span class="price-tag">49.000đ / buổi</span>
+              </div>
+              <h3>Chuyên đề 1: Làm chủ nhóm hàm Excel thông dụng</h3>
+              <p>Phù hợp cho sinh viên cần tra cứu, tính toán có điều kiện và tránh sai sót khi làm bài tập.</p>
+              <ul class="topic-list">
+                <li>SUM, COUNTIF, SUMIF và các hàm điều kiện cơ bản</li>
+                <li>IF lồng điều kiện &amp; VLOOKUP / XLOOKUP thực hành</li>
+                <li>Cách kiểm tra và xử lý lỗi công thức thường gặp</li>
+              </ul>
+            </div>
+            <div class="course-foot">
+              <span>Đầu ra: File bài tập hoàn chỉnh</span>
+              <a href="#dang-ky" class="btn btn-primary btn-sm" onclick="selectCourse('Chuyên đề 1: Hàm Excel thông dụng (49.000đ)')">Đặt lịch học ngay</a>
+            </div>
+          </article>
+
+          <article class="course-card" data-cat="dulieu">
+            <div>
+              <div class="course-top">
+                <span class="pill">60 phút • Trực tuyến</span>
+                <span class="price-tag">49.000đ / buổi</span>
+              </div>
+              <h3>Chuyên đề 2: Sắp xếp, lọc và làm sạch dữ liệu</h3>
+              <p>Dành cho sinh viên thường xuyên xử lý bảng dữ liệu thô, dữ liệu khảo sát hoặc bảng kê nhiều dòng.</p>
+              <ul class="topic-list">
+                <li>Chuẩn hóa định dạng, xóa trùng lặp và tách/gộp dữ liệu</li>
+                <li>Sắp xếp đa tầng và lọc dữ liệu theo tiêu chí</li>
+                <li>Kỹ thuật thao tác nhanh giúp tiết kiệm thời gian</li>
+              </ul>
+            </div>
+            <div class="course-foot">
+              <span>Đầu ra: Bảng dữ liệu sạch sẵn sàng phân tích</span>
+              <a href="#dang-ky" class="btn btn-primary btn-sm" onclick="selectCourse('Chuyên đề 2: Sắp xếp, lọc & xử lý dữ liệu (49.000đ)')">Đặt lịch học ngay</a>
+            </div>
+          </article>
+
+          <article class="course-card" data-cat="baocao">
+            <div>
+              <div class="course-top">
+                <span class="pill">60 phút • Trực tuyến</span>
+                <span class="price-tag">49.000đ / buổi</span>
+              </div>
+              <h3>Chuyên đề 3: Tạo bảng thống kê, báo cáo &amp; PivotTable</h3>
+              <p>Giúp tổng hợp số liệu nhanh cho tiểu luận, bài báo cáo nhóm hoặc số liệu thực tập.</p>
+              <ul class="topic-list">
+                <li>Thiết kế bảng thống kê rõ ràng, dễ đọc và trình bày đẹp</li>
+                <li>Tạo và tùy chỉnh PivotTable tổng hợp theo nhiều chiều</li>
+                <li>Biểu đồ minh họa cơ bản phục vụ báo cáo</li>
+              </ul>
+            </div>
+            <div class="course-foot">
+              <span>Đầu ra: Bảng tổng hợp &amp; PivotTable thực hành</span>
+              <a href="#dang-ky" class="btn btn-primary btn-sm" onclick="selectCourse('Chuyên đề 3: Bảng thống kê, báo cáo & PivotTable (49.000đ)')">Đặt lịch học ngay</a>
+            </div>
+          </article>
+
+          <article class="course-card" data-cat="chuyennganh">
+            <div>
+              <div class="course-top">
+                <span class="pill">60 phút • Trực tuyến</span>
+                <span class="price-tag">49.000đ / buổi</span>
+              </div>
+              <h3>Chuyên đề 4: Nền tảng thao tác &amp; ứng dụng tình huống</h3>
+              <p>Dành cho người mới bắt đầu hoặc sinh viên năm 1–3 muốn gắn Excel với bài tập tình huống.</p>
+              <ul class="topic-list">
+                <li>Làm quen giao diện, vùng chọn, sao chép và định dạng chuẩn</li>
+                <li>Áp dụng công thức &amp; bảng tính vào bài toán tình huống</li>
+                <li>Lộ trình tự luyện tập tiếp theo sau buổi học</li>
+              </ul>
+            </div>
+            <div class="course-foot">
+              <span>Đầu ra: Nắm vững quy trình làm bài thực tế</span>
+              <a href="#dang-ky" class="btn btn-primary btn-sm" onclick="selectCourse('Chuyên đề 4: Nền tảng & ứng dụng tình huống (49.000đ)')">Đặt lịch học ngay</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mentor Verification & 4 Steps -->
+    <section id="mentor" class="block">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Đảm bảo chất lượng &amp; niềm tin</div>
+          <h2>Quy trình kiểm chứng Mentor &amp; tham gia buổi học</h2>
+          <p>
+            47,5% sinh viên khảo sát xem năng lực Mentor được kiểm chứng là yếu tố quan trọng. SKILLBRIDGE chuẩn hóa quy trình gọn gàng cho cả người học và Mentor.
+          </p>
+        </div>
+        <div class="steps-grid">
+          <div class="card">
+            <div class="step-num">1</div>
+            <h3>Sàng lọc &amp; kiểm tra Mentor</h3>
+            <p>Ưu tiên sinh viên năm 3–4 có kinh nghiệm hỗ trợ Excel, qua bài kiểm tra kỹ năng thực hành và buổi hướng dẫn thử.</p>
+          </div>
+          <div class="card">
+            <div class="step-num">2</div>
+            <h3>Chọn chuyên đề &amp; đặt lịch</h3>
+            <p>Người học chọn chuyên đề 60 phút phù hợp trình độ và khung giờ học trực tuyến mong muốn.</p>
+          </div>
+          <div class="card">
+            <div class="step-num">3</div>
+            <h3>Thực hành 1-nhóm trực tuyến</h3>
+            <p>Nhận file dữ liệu mẫu, thao tác trực tiếp cùng Mentor trên Google Meet và đặt câu hỏi ngay khi gặp lỗi.</p>
+          </div>
+          <div class="card">
+            <div class="step-num">4</div>
+            <h3>Hoàn thiện sản phẩm &amp; đánh giá</h3>
+            <p>Lưu lại file kết quả thực hành, nhận gợi ý ôn tập thêm và đánh giá chất lượng buổi học.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Registration -->
+    <section id="dang-ky" class="block">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Bản dùng thử tương tác MVP</div>
+          <h2>Đăng ký buổi học Excel hoặc đăng ký cộng tác Mentor</h2>
+          <p>
+            Điền thông tin bên dưới để xem phiếu xác nhận giữ chỗ thử nghiệm (dữ liệu hiển thị trực tiếp trên trình duyệt phục vụ kiểm thử mô hình).
+          </p>
+        </div>
+
+        <div class="reg-box">
+          <div class="tab-switch">
+            <button type="button" class="tab-btn active" id="tabLearner" onclick="switchTab('learner')">
+              Đăng ký học Excel (Người học)
+            </button>
+            <button type="button" class="tab-btn" id="tabMentor" onclick="switchTab('mentor')">
+              Đăng ký làm Mentor (Người hướng dẫn)
+            </button>
+          </div>
+
+          <!-- Learner Form -->
+          <form id="learnerForm" onsubmit="handleLearnerSubmit(event)">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="lName">Họ và tên *</label>
+                <input type="text" id="lName" required placeholder="VD: Nguyễn Minh Anh" />
+              </div>
+              <div class="form-group">
+                <label for="lEmail">Email sinh viên / liên hệ *</label>
+                <input type="email" id="lEmail" required placeholder="VD: minhanh@ufm.edu.vn" />
+              </div>
+              <div class="form-group">
+                <label for="lYear">Năm học tại UFM *</label>
+                <select id="lYear" required>
+                  <option value="Sinh viên Năm 1">Sinh viên Năm 1</option>
+                  <option value="Sinh viên Năm 2">Sinh viên Năm 2</option>
+                  <option value="Sinh viên Năm 3" selected>Sinh viên Năm 3</option>
+                  <option value="Sinh viên Năm 4">Sinh viên Năm 4</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="lLevel">Trình độ Excel hiện tại *</label>
+                <select id="lLevel" required>
+                  <option value="Chưa biết sử dụng Excel">Chưa biết sử dụng Excel</option>
+                  <option value="Biết thao tác cơ bản nhưng chưa thành thạo" selected>Biết thao tác cơ bản nhưng chưa thành thạo</option>
+                  <option value="Dùng được hàm cơ bản & xử lý đơn giản">Dùng được hàm cơ bản &amp; xử lý đơn giản</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="lCourse">Chuyên đề mong muốn (60 phút) *</label>
+                <select id="lCourse" required>
+                  <option value="Chuyên đề 1: Hàm Excel thông dụng (49.000đ)">Chuyên đề 1: Hàm Excel thông dụng (49.000đ)</option>
+                  <option value="Chuyên đề 2: Sắp xếp, lọc & xử lý dữ liệu (49.000đ)">Chuyên đề 2: Sắp xếp, lọc &amp; xử lý dữ liệu (49.000đ)</option>
+                  <option value="Chuyên đề 3: Bảng thống kê, báo cáo & PivotTable (49.000đ)">Chuyên đề 3: Bảng thống kê, báo cáo &amp; PivotTable (49.000đ)</option>
+                  <option value="Chuyên đề 4: Nền tảng & ứng dụng tình huống (49.000đ)">Chuyên đề 4: Nền tảng &amp; ứng dụng tình huống (49.000đ)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="lSlot">Khung giờ học trực tuyến ưu tiên *</label>
+                <select id="lSlot" required>
+                  <option value="18:30 – 19:30 (Ngày thường)">18:30 – 19:30 (Ngày thường)</option>
+                  <option value="20:00 – 21:00 (Ngày thường)" selected>20:00 – 21:00 (Ngày thường)</option>
+                  <option value="09:00 – 10:00 (Cuối tuần)">09:00 – 10:00 (Cuối tuần)</option>
+                  <option value="15:00 – 16:00 (Cuối tuần)">15:00 – 16:00 (Cuối tuần)</option>
+                </select>
+              </div>
+              <div class="form-group full">
+                <label for="lNote">Bài tập hoặc kỹ năng bạn muốn thực hành thêm (tùy chọn)</label>
+                <textarea id="lNote" rows="2" placeholder="VD: Cần luyện VLOOKUP/XLOOKUP và tổng hợp dữ liệu làm báo cáo môn học..."></textarea>
+              </div>
+            </div>
+            <div style="margin-top: 18px;">
+              <button type="submit" class="btn btn-primary">Xác nhận đăng ký giữ chỗ</button>
+            </div>
+          </form>
+
+          <!-- Mentor Form -->
+          <form id="mentorForm" style="display: none;" onsubmit="handleMentorSubmit(event)">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="mName">Họ và tên *</label>
+                <input type="text" id="mName" required placeholder="VD: Trần Gia Bảo" />
+              </div>
+              <div class="form-group">
+                <label for="mEmail">Email liên hệ *</label>
+                <input type="email" id="mEmail" required placeholder="VD: giabao@ufm.edu.vn" />
+              </div>
+              <div class="form-group">
+                <label for="mYear">Khóa / Năm học tại UFM *</label>
+                <select id="mYear" required>
+                  <option value="Sinh viên Năm 3" selected>Sinh viên Năm 3</option>
+                  <option value="Sinh viên Năm 4">Sinh viên Năm 4</option>
+                  <option value="Cựu sinh viên / Khác">Cựu sinh viên / Khác</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="mHours">Thời gian cộng tác dự kiến / tuần *</label>
+                <select id="mHours" required>
+                  <option value="2 – dưới 4 giờ/tuần" selected>2 – dưới 4 giờ/tuần</option>
+                  <option value="4 – 6 giờ/tuần">4 – 6 giờ/tuần</option>
+                </select>
+              </div>
+              <div class="form-group full">
+                <label for="mTopics">Nội dung Excel có thể hướng dẫn &amp; minh chứng năng lực *</label>
+                <textarea id="mTopics" rows="2" required placeholder="VD: Hàm thông dụng, xử lý dữ liệu, PivotTable; có kinh nghiệm hướng dẫn bạn học và làm báo cáo thực tế..."></textarea>
+              </div>
+            </div>
+            <div style="margin-top: 18px;">
+              <button type="submit" class="btn btn-accent">Gửi hồ sơ đăng ký Mentor</button>
+            </div>
+          </form>
+
+          <div class="confirm-box" id="confirmBox" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="block">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Câu hỏi thường gặp</div>
+          <h2>Giải đáp nhanh trước khi tham gia</h2>
+        </div>
+        <div class="faq-list">
+          <details open>
+            <summary>Mới biết thao tác cơ bản hoặc chưa thành thạo Excel có theo kịp buổi học 60 phút không?</summary>
+            <p>
+              Có. Mỗi buổi học MVP tập trung vào 1 chuyên đề cụ thể với file dữ liệu mẫu có sẵn và hướng dẫn từng bước, phù hợp với đa số sinh viên đang ở mức cơ bản hoặc chưa thành thạo.
+            </p>
+          </details>
+          <details>
+            <summary>Buổi học diễn ra theo hình thức nào và cần chuẩn bị gì?</summary>
+            <p>
+              Buổi học diễn ra trực tuyến qua Google Meet (hoặc nền tảng tương tự), kéo dài khoảng 60 phút. Bạn chỉ cần máy tính có cài đặt Microsoft Excel (hoặc bảng tính tương thích), tai nghe/micro và file bài tập được gửi trước giờ học.
+            </p>
+          </details>
+          <details>
+            <summary>SKILLBRIDGE hiện đã triển khai ngoài UFM chưa?</summary>
+            <p>
+              Trong giai đoạn thử nghiệm ban đầu, dự án ưu tiên tập trung tại Trường Đại học Tài chính – Marketing (UFM) với kỹ năng Excel trước khi đánh giá mở rộng thêm các kỹ năng khác.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-wrap">
+      <div>
+        <div class="footer-brand">SKILLBRIDGE • Học đúng kỹ năng – Kết nối tương lai</div>
+        <div>Nền tảng kết nối học tập ngang hàng &amp; nâng cao kỹ năng thực hành cho sinh viên (MVP Excel – UFM).</div>
+      </div>
+      <div>
+        <div>Phạm vi thử nghiệm: Trường Đại học Tài chính – Marketing (UFM)</div>
+        <div>Bản mẫu giao diện MVP phục vụ trình bày &amp; kiểm thử ý tưởng dự án</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Filter courses
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const courseCards = document.querySelectorAll(".course-card");
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const filter = btn.dataset.filter;
+
+        courseCards.forEach((card) => {
+          const match = filter === "all" || card.dataset.cat === filter;
+          card.style.display = match ? "flex" : "none";
+        });
+      });
+    });
+
+    // Switch learner / mentor tab
+    function switchTab(mode) {
+      const tabLearner = document.getElementById("tabLearner");
+      const tabMentor = document.getElementById("tabMentor");
+      const learnerForm = document.getElementById("learnerForm");
+      const mentorForm = document.getElementById("mentorForm");
+      const confirmBox = document.getElementById("confirmBox");
+
+      confirmBox.classList.remove("show");
+
+      if (mode === "mentor") {
+        tabMentor.classList.add("active");
+        tabLearner.classList.remove("active");
+        mentorForm.style.display = "block";
+        learnerForm.style.display = "none";
+      } else {
+        tabLearner.classList.add("active");
+        tabMentor.classList.remove("active");
+        learnerForm.style.display = "block";
+        mentorForm.style.display = "none";
+      }
+    }
+
+    // Select course from card CTA
+    function selectCourse(courseName) {
+      switchTab("learner");
+      const selectEl = document.getElementById("lCourse");
+      for (let i = 0; i < selectEl.options.length; i++) {
+        if (selectEl.options[i].value === courseName) {
+          selectEl.selectedIndex = i;
+          break;
+        }
+      }
+    }
+
+    // Learner form submit
+    function handleLearnerSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById("lName").value.trim();
+      const email = document.getElementById("lEmail").value.trim();
+      const year = document.getElementById("lYear").value;
+      const level = document.getElementById("lLevel").value;
+      const course = document.getElementById("lCourse").value;
+      const slot = document.getElementById("lSlot").value;
+      const note = document.getElementById("lNote").value.trim();
+
+      const code = "SB-UFM-" + Math.floor(1000 + Math.random() * 9000);
+      const box = document.getElementById("confirmBox");
+      box.innerHTML = `
+        <h4>Đã ghi nhận phiếu giữ chỗ thử nghiệm (${code})</h4>
+        <p>Thông tin đăng ký buổi học Excel thực hành 60 phút của bạn:</p>
+        <ul>
+          <li><strong>Học viên:</strong> ${escapeHtml(name)} (${escapeHtml(year)}) – ${escapeHtml(email)}</li>
+          <li><strong>Trình độ hiện tại:</strong> ${escapeHtml(level)}</li>
+          <li><strong>Chuyên đề:</strong> ${escapeHtml(course)}</li>
+          <li><strong>Khung giờ ưu tiên:</strong> ${escapeHtml(slot)} (Trực tuyến qua Google Meet)</li>
+          ${note ? `<li><strong>Ghi chú luyện tập:</strong> ${escapeHtml(note)}</li>` : ""}
+        </ul>
+      `;
+      box.classList.add("show");
+      box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    // Mentor form submit
+    function handleMentorSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById("mName").value.trim();
+      const email = document.getElementById("mEmail").value.trim();
+      const year = document.getElementById("mYear").value;
+      const hours = document.getElementById("mHours").value;
+      const topics = document.getElementById("mTopics").value.trim();
+
+      const code = "SB-MNT-" + Math.floor(100 + Math.random() * 900);
+      const box = document.getElementById("confirmBox");
+      box.innerHTML = `
+        <h4>Đã ghi nhận hồ sơ quan tâm làm Mentor (${code})</h4>
+        <p>Thông tin cộng tác dự kiến của bạn:</p>
+        <ul>
+          <li><strong>Ứng viên Mentor:</strong> ${escapeHtml(name)} (${escapeHtml(year)}) – ${escapeHtml(email)}</li>
+          <li><strong>Thời gian cộng tác:</strong> ${escapeHtml(hours)}</li>
+          <li><strong>Chuyên môn &amp; minh chứng:</strong> ${escapeHtml(topics)}</li>
+          <li><strong>Bước tiếp theo:</strong> Kiểm tra kỹ năng thực hành &amp; buổi hướng dẫn thử trước khi phân lớp.</li>
+        </ul>
+      `;
+      box.classList.add("show");
+      box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+  </script>
+</body>
+</html>
